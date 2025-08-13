@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Target</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <img class="logo" src="logo.jpg" alt="logo">
+        <div class="logo-title">سنتر تارجت</div>
+      </div>
+              <button onclick="logout()">تسجيل الخروج</button>
+    </div>
+    
+  </header>
+
+  <div class="container">
+    <div class="tabs card" id="tabs"></div>
+
+    <!-- لوحة التحكم -->
+    <section class="card" id="dashboard" style="display:none">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div>
+          <div class="small">إجمالي دخل اليوم</div>
+          <div class="highlight" id="todayTotal">0 ج</div>
+          <div class="muted">نصيب السنتر اليوم: <span id="todayCenter">0 ج</span> — نصيب المدرسين: <span id="todayTeachers">0 ج</span></div>
+        </div>
+        <div>
+          <div class="small">إجمالي دخل هذا الشهر</div>
+          <div class="highlight" id="monthTotal">0 ج</div>
+          <div class="muted">نصيب السنتر: <span id="monthCenter">0 ج</span> — نصيب المدرسين: <span id="monthTeachers">0 ج</span></div>
+        </div>
+        <div style="min-width:220px">
+          <div class="small">أزرار سريعة</div>
+          <div class="center" style="margin-top:8px">
+            <button class="btn-primary" onclick="showTab('students')">إضافة طالب</button>
+            <button class="btn-ghost" onclick="showTab('teachers')">إضافة مدرس</button>
+            <button class="btn-ghost" onclick="showTab('reports')">التقارير</button>
+            <button class="btn-ghost" onclick="exportAllCSV()">تصدير CSV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الطلاب -->
+    <section class="card" id="students" style="display:none">
+      <h3>الطلاب</h3>
+      <div class="form-row" style="margin-bottom:10px">
+        <div class="field"><input id="s_search" placeholder="بحث باسم الطالب أو الكود" oninput="renderStudentsTable()" /></div>
+        <div style="min-width:170px">
+          <button class="btn-primary" onclick="openStudentForm()">إضافة طالب جديد</button>
+          <button class="btn-ghost" onclick="exportCSV('students')">تصدير طلاب CSV</button>
+        </div>
+      </div>
+
+      <div id="studentsTable"></div>
+
+      <div id="studentFormCard" style="display:none;margin-top:12px" class="card">
+        <h4 id="studentFormTitle">إضافة طالب</h4>
+        <div class="form-row">
+          <div class="field"><input id="s_name" placeholder="اسم الطالب" /></div>
+          <div class="field"><input id="s_code" placeholder="كود الطالب" /></div>
+          <div class="field"><input id="s_phone" placeholder="رقم التليفون" /></div>
+          <div class="field"><input id="s_level" placeholder="المرحلة (إعدادي/ثانوي)" /></div>
+          <div class="field"><input id="s_subject" placeholder="المادة" /></div>
+          <div class="field"><select id="s_teacher"></select></div>
+        </div>
+        <div class="form-row" style="margin-top:8px">
+          <div class="field"><input type="date" id="s_paymentDate" /></div>
+          <div class="field"><input id="s_amount" placeholder="المبلغ المدفوع" /></div>
+          <div class="field"><input id="s_centerShare" placeholder="نسبة السنتر %" value="50" /></div>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn-primary" onclick="saveStudent()">💾 حفظ</button>
+          <button class="btn-ghost" onclick="document.getElementById('studentFormCard').style.display='none'">❌ إلغاء</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- المدرسين -->
+    <section class="card" id="teachers" style="display:none">
+      <h3>المدرسين</h3>
+      <div class="form-row" style="margin-bottom:10px">
+        <div class="field"><input id="t_search" placeholder="بحث باسم المدرس" oninput="renderTeachersTable()" /></div>
+        <div style="min-width:170px">
+          <button class="btn-primary" onclick="openTeacherForm()">إضافة مدرس جديد</button>
+          <button class="btn-ghost" onclick="exportCSV('teachers')">تصدير مدرسين CSV</button>
+        </div>
+      </div>
+
+      <div id="teachersTable"></div>
+
+      <div id="teacherFormCard" style="display:none;margin-top:12px" class="card">
+        <h4 id="teacherFormTitle">إضافة مدرس</h4>
+        <div class="form-row">
+          <div class="field"><input id="t_name" placeholder="اسم المدرس" /></div>
+          <div class="field"><input id="t_phone" placeholder="رقم التليفون" /></div>
+          <div class="field"><input id="t_subject" placeholder="المادة" /></div>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn-primary" onclick="saveTeacher()">💾 حفظ</button>
+          <button class="btn-ghost" onclick="document.getElementById('teacherFormCard').style.display='none'">❌ إلغاء</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- التقارير -->
+    <section class="card" id="reports" style="display:none">
+      <h3>التقارير</h3>
+
+      <!-- ملخص الأرقام -->
+      <div class="form-row" style="margin-bottom:12px;gap:24px">
+        <div class="card" style="flex:1">
+          <div class="small">إجمالي الفترة</div>
+          <div class="highlight" id="reportTotal">0 ج</div>
+          <div class="muted">نصيب السنتر: <span id="reportCenter">0 ج</span> — نصيب المدرسين: <span id="reportTeachers">0 ج</span></div>
+        </div>
+        <div class="card" style="flex:1">
+          <div class="small">عدد الدفعات</div>
+          <div class="highlight" id="reportCount">0</div>
+          <div class="muted">عدد الطلاب المسددين في الفترة</div>
+        </div>
+      </div>
+
+      <!-- جدول المعاملات -->
+      <div class="card">
+        <h4>المعاملات (المدفوعات)</h4>
+        <div id="reportsTable"></div>
+      </div>
+
+      <!-- ملخص حسب المدرس -->
+      <div class="card" style="margin-top:12px">
+        <h4>ملخص حسب المدرس</h4>
+        <div id="teacherSummaryTable"></div>
+      </div>
+
+      <!-- ملخص حسب المادة -->
+      <div class="card" style="margin-top:12px">
+        <h4>ملخص حسب المادة</h4>
+        <div id="subjectSummaryTable"></div>
+      </div>
+    </section>
+
+  </div>
+
+ 
+
+  <script src="script.js"></script>
+</body>
+</html>

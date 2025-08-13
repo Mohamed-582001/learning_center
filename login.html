@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="stylelogin.css">
+  <title>تسجيل الدخول</title>
+
+</head>
+<body>
+  <div class="login-card">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="loginUser" placeholder="اسم المستخدم">
+    <input type="password" id="loginPass" placeholder="كلمة المرور">
+    <button onclick="login()">دخول</button>
+    <span class="link" onclick="window.location.href='register.html'">إنشاء حساب جديد</span>
+  </div>
+
+  <script>
+    if(localStorage.getItem("loggedIn") === "true"){
+      window.location.href = "index.html";
+    }
+
+    function login(){
+      let user = document.getElementById("loginUser").value;
+      let pass = document.getElementById("loginPass").value;
+
+      let storedUser = localStorage.getItem("username");
+      let storedPass = localStorage.getItem("password");
+
+      if(user === storedUser && pass === storedPass){
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "index.html";
+      } else {
+        alert("اسم المستخدم أو كلمة المرور غير صحيحة");
+      }
+    }
+  </script>
+</body>
+</html>

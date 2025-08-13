@@ -1,0 +1,74 @@
+   
+     :root {
+      --main-color: #0a5a8a;
+      --bg-color: #f6f7fb;
+      --card-color: #ffffff;
+    }
+   body {
+      font-family: Tahoma, sans-serif;
+      background: #f6f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 75%;
+      padding: 10px;
+      background: #0a5a8a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+ 
+
+    .register-card {
+      background: var(--card-color);
+      padding: 25px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 6px 18px rgba(15, 15, 15, 0.3);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: var(--main-color);
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #c2c0e5;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+ 
+    button:hover {
+      background: #08496f;
+    }
+    .link {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--main-color);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  
